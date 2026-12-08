@@ -29,9 +29,9 @@ Installation Steps from WinPE
 ==================================================
 1. Put Vista/7 on the NVMe (e.g. DISM /Apply-Image), or use an existing install.
 2. Go to this folder and run, with the letter PE gave the partition:
-       INSTALL_NVMe.cmd C (Replace C with your drive letter)
+       ``INSTALL_NVMe.cmd C (Replace C with your drive letter)``
    It checks that it really is Vista/7 x64 before changing anything
-   (add "force" to install anyway).
+   (add "``force``" to install anyway).
 3. Create / keep your boot entry as usual and boot with F8 > Disable Driver
    Signature Enforcement.
 
@@ -41,10 +41,10 @@ To install Vista/7 onto an NVMe drive with the normal Vista/7 Setup, the install
 media needs three things (mount each image with DISM, e.g. to C:\mnt):
 
 1. install.wim - every index you want to install:
-       INSTALL_NVMe.cmd <mounted image>
+       ``INSTALL_NVMe.cmd <mounted image>``
    so the installed Vista/7 boots from the NVMe.
 2. boot.wim index 2 (Setup) - so Setup can see the drive:
-       INSTALL_NVMe.cmd <mounted image> force
+       ``INSTALL_NVMe.cmd <mounted image> force``
    ("force" because Windows PE has no SysWOW64, so the 64-bit check fails.)
 3. boot.wim index 2 - so Setup accepts the drive: copy the folder
    setup\NVMe_LoadDriver to the root of the image (it becomes
@@ -54,16 +54,16 @@ media needs three things (mount each image with DISM, e.g. to C:\mnt):
    unsigned drivers.
 
 The installer takes a drive letter, so give the mounted folder one first:
-       subst M: C:\mnt
+       ``subst M: C:\mnt
        INSTALL_NVMe.cmd M
-       subst M: /d
+       subst M: /d``
 
 Other Commands: (Replace C with actual drive)
 ==================================================
-   INSTALL_NVMe.cmd C status   -  show what is installed (changes nothing)
-   INSTALL_NVMe.cmd C remove   -  undo (switches back to nvme.sys if present)
-   INSTALL_NVMe.cmd C nobridge -  install without the bridge interrupt tweak
-   INSTALL_NVMe.cmd C force    -  install even if the version / 64-bit checks
+   ``INSTALL_NVMe.cmd C status``   -  show what is installed (changes nothing)
+   ``INSTALL_NVMe.cmd C remove``   -  undo (switches back to nvme.sys if present)
+   ``INSTALL_NVMe.cmd C nobridge`` -  install without the bridge interrupt tweak
+   ``INSTALL_NVMe.cmd C force``    -  install even if the version / 64-bit checks
                                   fail (warns instead of stopping)
 
 What It Installs
