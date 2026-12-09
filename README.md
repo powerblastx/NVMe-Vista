@@ -1,4 +1,4 @@
-# NVMe-Vista A polled nvme storage driver for Windows XP, Vista, and 7
+# NVMe-Vista A polled nvme storage driver for Windows Vista, and 7
 
 Any brand of NVMe SSD: the drivers match the standard NVMe device class
 (PCI\CC_010802), not a vendor or model, and read everything (sector size,
@@ -18,7 +18,7 @@ nvmepoll.sys never uses interrupts - it waits for each command to finish.
 
 Prerequisites
 ==================================================
-- Windows Vista/7 64-bit (XP untested but will work soon)
+- Windows Vista/7 64-bit (XP untested, coming soon)
 - The NVMe drive must be visible as a normal NVMe controller. Many laptops
   ship with SATA/NVMe set to "RAID On" / Intel RST / Intel VMD, which hides
   the NVMe behind Intel's RAID controller. Set it to AHCI in the BIOS.
@@ -95,7 +95,7 @@ Limits
 - Namespace 1 only, 128 KB per transfer, 512 B - 4 KB sectors.
 - No crash dumps, no hibernation. Sleep works.
 
-This driver was made with the Asssitance of Claude AI on Opus 5.5.
+This driver was made with the Assistance of Claude AI on Opus 5.5.
 
 Thanks! - PBX Software
 www.powerblastx.com/software
